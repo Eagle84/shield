@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en"><head>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d9488'/><path d='M32 12 L50 19 V32 C50 44 42 51 32 54 C22 51 14 44 14 32 V19 Z' fill='%23ffffff'/></svg>">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,74 +9,208 @@
   :root{
     --bg:#0b0f14; --panel:#121a24; --line:#1e2a38; --panel2:#0e151d;
     --ink:#eaf1f8; --muted:#9fb3c7; --accent:#3ea6ff; --accent2:#49d0b0;
-    --crit:#ff5c6c; --high:#ff9f43; --med:#f0c74b;
+    --crit:#ff5c6c; --high:#ff9f43; --med:#f0c74b; --low:#49d0b0;
+    --ease:cubic-bezier(.22,.61,.36,1); --move:cubic-bezier(.3,.7,.2,1);
+    /* light app pane */
+    --p-bg:#ffffff; --p-ink:#0f172a; --p-muted:#64748b; --p-line:#e8ecf3; --p-soft:#f6f8fc;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
   a{color:var(--accent);text-decoration:none}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
   nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
   nav .brand{font-weight:700}nav .brand span{color:var(--accent2)}
-  nav a.cta{background:var(--accent);color:#06121f;padding:9px 16px;border-radius:8px;font-weight:600}
-  header{padding:76px 0 36px;text-align:center}
+  nav a.cta{background:var(--accent);color:#06121f;padding:9px 16px;border-radius:8px;font-weight:600;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  nav a.cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(62,166,255,.3)}
+  header{padding:60px 0 20px;text-align:center}
   .pill{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px}
-  h1{font-size:50px;line-height:1.08;margin:0 0 18px;font-weight:800}
-  .lede{font-size:21px;color:var(--muted);margin:0 auto 30px;max-width:60ch}
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{padding:13px 24px;border-radius:10px;font-weight:600;cursor:pointer;border:0}
+  h1{font-size:48px;line-height:1.08;margin:0 0 18px;font-weight:800}
+  .lede{font-size:20px;color:var(--muted);margin:0 auto 22px;max-width:62ch}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  .btn{padding:13px 24px;border-radius:10px;font-weight:600;cursor:pointer;border:0;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
   .btn.primary{background:var(--accent);color:#06121f}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(62,166,255,.32)}
   .btn.ghost{border:1px solid var(--line);color:var(--ink);background:none}
-  .shot{margin:40px 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#0c1219;border-bottom:1px solid var(--line)}
-  .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
-  .bar .r{background:#ff5f57}.bar .y{background:#febc2e}.bar .g{background:#28c840}
-  .bar .addr{margin-left:12px;font-size:12px;color:var(--muted);background:#0a1017;border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-  .app{display:grid;grid-template-columns:200px 1fr;min-height:430px;text-align:left}
-  .side{background:#0a1017;border-right:1px solid var(--line);padding:16px 12px}
-  .side .logo{font-weight:700;font-size:14px;margin:4px 8px 16px}.side .logo span{color:var(--accent2)}
-  .side a{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--muted);font-size:13.5px;margin-bottom:2px;cursor:pointer;user-select:none}
-  .side a:hover{background:rgba(62,166,255,.07);color:var(--ink)}
-  .side a.on{background:rgba(62,166,255,.14);color:var(--ink)}
-  .side .dot{width:7px;height:7px;border-radius:2px;background:var(--muted)}.side a.on .dot{background:var(--accent)}
-  .main{padding:20px 22px}
-  .crumbs{font-size:12px;color:var(--muted);margin-bottom:14px}
-  .view{display:none}.view.active{display:block;animation:fade .25s ease}
-  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .stat .n{font-size:22px;font-weight:700}.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-  .stat .n.c{color:var(--crit)}
-  .run{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px}
-  .run .t{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
-  .run .t b{color:var(--ink)}.run .badge{font-size:11px;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
-  .prog{height:7px;background:#0a1017;border-radius:999px;margin:12px 0 6px;overflow:hidden}
-  .prog i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  .run .steps{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-  .run .steps span.ok::before{content:"\2713 ";color:var(--accent2)}.run .steps span.now{color:var(--ink)}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:6px 8px;border-bottom:1px solid var(--line)}
-  td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink)}
-  .sev{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block}
-  .sev.c{background:rgba(255,92,108,.15);color:var(--crit)}.sev.h{background:rgba(255,159,67,.15);color:var(--high)}.sev.m{background:rgba(240,199,75,.15);color:var(--med)}
-  td .cve,.dim{color:var(--muted);font-size:12px}
-  .vtitle{font-size:15px;font-weight:700;margin:0 0 14px}
-  .chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(73,208,176,.15);color:var(--accent2)}
-  .chip.run{background:rgba(62,166,255,.15);color:var(--accent)}.chip.idle{background:rgba(159,179,199,.12);color:var(--muted)}
-  .toggle{width:34px;height:19px;border-radius:999px;background:#0a1017;border:1px solid var(--line);position:relative;display:inline-block}
-  .toggle.on{background:rgba(62,166,255,.3)}
-  .toggle::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:var(--muted);transition:.2s}
-  .toggle.on::after{left:17px;background:var(--accent)}
+  .btn.ghost:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(62,166,255,.06)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ============ AUTOMATION PLAYER ============ */
+  .player{margin:30px 0 8px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0c1220;box-shadow:0 40px 100px rgba(0,0,0,.5);text-align:left}
+  .goal{display:flex;gap:14px;align-items:baseline;padding:14px 18px;background:#0e1626;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+  .goal .tag{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--accent2);border:1px solid rgba(73,208,176,.3);border-radius:6px;padding:3px 7px;flex:none}
+  .sysbar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .sysbar .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-right:6px}
+  .systab{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+  .systab.on{color:var(--ink);border-color:var(--accent);background:rgba(62,166,255,.12)}
+  .systab.touched{color:#c3d4e6}
+
+  .pbody{display:grid;grid-template-columns:272px 1fr;min-height:470px}
+  .tasklist{background:#0a0f1a;border-right:1px solid var(--line);padding:16px 14px;display:flex;flex-direction:column}
+  .tlhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .tlhead b{font-size:14px}
+  .exec{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent);border:1px solid rgba(62,166,255,.35);border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}
+  .exec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:beacon 1.4s var(--ease) infinite}
+  @keyframes beacon{0%{box-shadow:0 0 0 0 rgba(62,166,255,.55)}70%{box-shadow:0 0 0 6px rgba(62,166,255,0)}100%{box-shadow:0 0 0 0 rgba(62,166,255,0)}}
+  .tasks{list-style:none;margin:0;padding:0}
+  .tasks li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);padding:6px 4px;line-height:1.4;transition:color .3s var(--ease)}
+  .tasks li .mk{flex:none;width:15px;height:15px;border-radius:50%;border:2px solid #2a3b50;margin-top:2px;position:relative;transition:border-color .3s var(--ease)}
+  .tasks li.done{color:#b9c9da}
+  .tasks li.done .mk{border-color:var(--accent2);background:var(--accent2)}
+  .tasks li.done .mk::after{content:"\2713";position:absolute;inset:-3px 0 0 0;font-size:11px;color:#06121f;text-align:center;font-weight:800}
+  .tasks li.now{color:var(--ink);font-weight:600}
+  .tasks li.now .mk{border-color:var(--accent);animation:ring 1.1s linear infinite}
+  .tasks li.now .mk::after{content:"";position:absolute;top:1px;left:1px;right:1px;bottom:1px;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent);animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(62,166,255,.4)}50%{box-shadow:0 0 0 4px rgba(62,166,255,0)}}
+
+  .log{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .logline{font-size:12px;margin-bottom:9px;animation:drop .4s var(--ease)}
+  @keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .logline .ts{font-size:10.5px;color:#5f7488;font-variant-numeric:tabular-nums;display:block}
+  .logline .k{font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+  .logline .k.PERCEIVE{background:rgba(62,166,255,.14);color:var(--accent)}
+  .logline .k.ACT{background:rgba(73,208,176,.14);color:var(--accent2)}
+  .logline .k.ASK{background:rgba(240,199,75,.16);color:var(--med)}
+  .logline span.tx{color:#c7d6e6}
+  .meta{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);display:flex;gap:16px}
+  .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+  /* stage */
+  .stage{position:relative;padding:18px;background:radial-gradient(1200px 400px at 60% -10%,rgba(62,166,255,.06),transparent)}
+  .browser{background:var(--p-bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--p-ink);box-shadow:0 20px 50px rgba(0,0,0,.4);min-height:420px}
+  .btabs{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#eef2f8;border-bottom:1px solid var(--p-line)}
+  .btabs .dots{display:flex;gap:6px;margin-right:4px}
+  .btabs .dots i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#cfd8e6}
+  .btab{font-size:12px;color:#334155;background:#fff;border:1px solid var(--p-line);border-radius:7px 7px 0 0;padding:5px 12px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btab.new{color:#94a3b8;background:transparent;border-color:transparent}
+  .addr{margin-left:8px;flex:1;font-size:11.5px;color:#64748b;background:#fff;border:1px solid var(--p-line);border-radius:7px;padding:5px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pane-wrap{position:relative;padding:18px 20px}
+  .pane{display:none}
+  .pane.on{display:block;animation:fade .3s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .ptitle{font-size:16px;font-weight:700;margin:0 0 2px}
+  .psub{font-size:12px;color:var(--p-muted);margin:0 0 16px}
+
+  /* light tables */
+  .lt{width:100%;border-collapse:collapse;font-size:12.5px}
+  .lt th{text-align:left;color:var(--p-muted);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:7px 8px;border-bottom:1px solid var(--p-line)}
+  .lt td{padding:9px 8px;border-bottom:1px solid var(--p-line);color:var(--p-ink)}
+  .lt tr.appear{animation:rowin .5s var(--ease)}
+  @keyframes rowin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .pill2{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block}
+  .pill2.c{background:#ffe3e6;color:#d92b3c}.pill2.h{background:#ffeedd;color:#d97a16}.pill2.m{background:#fff6da;color:#a9860f}.pill2.l{background:#dff6ef;color:#12866a}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  /* terminal */
+  .term{background:#0b1220;border:1px solid #1b2740;border-radius:9px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#aecbe8;min-height:300px;line-height:1.7;white-space:pre-wrap}
+  .term .cmd{color:#7fd8c0}.term .dim{color:#5f7488}.term .ok{color:#49d0b0}.term .warn{color:#ffb454}.term .crit{color:#ff6b7a}
+  .term .ln{animation:drop .25s var(--ease)}
+  .caret{display:inline-block;width:8px;height:14px;background:#7fd8c0;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* severity board / bars */
+  .board{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .sevbars{display:flex;flex-direction:column;gap:12px}
+  .sevrow{display:grid;grid-template-columns:70px 1fr 34px;align-items:center;gap:10px;font-size:12px;color:var(--p-ink)}
+  .sevrow .track{height:10px;background:#eef2f8;border-radius:999px;overflow:hidden}
+  .sevrow .fill{height:100%;width:0;border-radius:999px;transition:width .9s var(--move)}
+  .sevrow .fill.c{background:#ef4452}.sevrow .fill.h{background:#f59231}.sevrow .fill.m{background:#eab308}.sevrow .fill.l{background:#14b88a}
+  .sevrow b{text-align:right;font-variant-numeric:tabular-nums}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{background:var(--p-soft);border:1px solid var(--p-line);border-radius:10px;padding:11px 12px}
+  .kpi .n{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .kpi .n.c{color:#d92b3c}
+  .kpi .l{font-size:10.5px;color:var(--p-muted);text-transform:uppercase;letter-spacing:.06em}
+
+  /* alert */
+  .alert{display:none;gap:11px;align-items:center;background:#fff1f2;border:1px solid #ffccd1;border-left:4px solid #ef4452;border-radius:10px;padding:11px 14px;margin-bottom:16px;color:#9f1727;font-size:13px}
+  .alert.show{display:flex;animation:alertin .5s var(--ease)}
+  @keyframes alertin{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+  .alert .bang{width:22px;height:22px;border-radius:50%;background:#ef4452;color:#fff;font-weight:800;text-align:center;line-height:22px;flex:none;animation:beat 1s var(--ease) infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .alert b{color:#d92b3c}
+
+  /* dashboard: donut + trend */
+  .dash{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+  .donut-wrap{text-align:center}
+  .donut{transform:rotate(-90deg)}
+  .donut circle{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s var(--move)}
+  .donut .tr{stroke:#eef2f8}
+  .donut-center{font-size:12px;color:var(--p-muted);margin-top:8px}
+  .donut-center b{display:block;font-size:24px;color:var(--p-ink);font-weight:800}
+  .trend{background:var(--p-soft);border:1px solid var(--p-line);border-radius:12px;padding:14px 16px}
+  .trend .th{font-size:12px;color:var(--p-muted);margin-bottom:8px;display:flex;justify-content:space-between}
+  .trend .th b{color:var(--p-ink)}
+  .spark path.line{fill:none;stroke:#3ea6ff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.3s var(--move)}
+  .spark path.area{fill:url(#ag);opacity:0;transition:opacity .9s var(--move) .3s}
+  .spark.go path.line{stroke-dashoffset:0}
+  .spark.go path.area{opacity:1}
+  .leg{display:flex;gap:14px;font-size:11px;color:var(--p-muted);margin-top:8px}
+  .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+
+  /* report */
+  .doc{background:#fff;border:1px solid var(--p-line);border-radius:10px;padding:22px 26px;box-shadow:0 2px 0 rgba(0,0,0,.02)}
+  .doc h4{margin:0 0 4px;font-size:18px;color:#0f172a}
+  .doc .meta2{font-size:11.5px;color:var(--p-muted);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--p-line)}
+  .doc .sec{margin-bottom:12px;animation:drop .5s var(--ease)}
+  .doc .sec h5{margin:0 0 4px;font-size:12.5px;color:#334155;text-transform:uppercase;letter-spacing:.05em}
+  .doc .sec p{margin:0;font-size:13px;color:#475569}
+  .doc .sec .skl{height:9px;background:linear-gradient(90deg,#eef2f8,#f6f8fc,#eef2f8);background-size:200% 100%;border-radius:5px;margin:5px 0;animation:sweep 1.3s linear infinite}
+  .doc .sec .skl.w2{width:80%}.doc .sec .skl.w3{width:62%}
+  @keyframes sweep{to{background-position:-200% 0}}
+
+  /* chat */
+  .chat{display:flex;flex-direction:column;gap:12px;max-width:560px}
+  .msg{display:flex;gap:10px;align-items:flex-start;animation:drop .45s var(--ease)}
+  .msg .av{width:30px;height:30px;border-radius:8px;flex:none;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center}
+  .msg.bot .av{background:#0d9488}.msg.a .av{background:#6366f1}.msg.b .av{background:#f59e0b}
+  .msg .bub{background:var(--p-soft);border:1px solid var(--p-line);border-radius:10px;padding:8px 12px;font-size:13px;color:#1e293b}
+  .msg .who{font-size:11px;color:var(--p-muted);margin-bottom:2px}
+  .msg .bub b{color:#0f172a}
+
+  /* decision card (policy gate) */
+  .gate{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;max-width:560px;animation:alertin .5s var(--ease)}
+  .gate .gh{font-size:13px;font-weight:700;color:#92680c;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .gate .gh .q{width:20px;height:20px;border-radius:50%;background:#eab308;color:#fff;text-align:center;line-height:20px;font-weight:800;flex:none}
+  .gate p{margin:0 0 12px;font-size:13px;color:#713f12}
+  .gate .acts{display:flex;gap:9px}
+  .gate .gb{font-size:12px;font-weight:600;padding:7px 15px;border-radius:8px;border:1px solid #d6b74a;color:#92680c;background:#fff}
+  .gate .gb.yes{background:#16a34a;border-color:#16a34a;color:#fff;transition:transform .2s var(--ease)}
+  .gate .gb.yes.picked{transform:scale(1.05);box-shadow:0 6px 18px rgba(22,163,74,.35)}
+
+  /* cursor + ripple */
+  .cursor{position:absolute;z-index:40;left:50%;top:50%;width:22px;height:22px;pointer-events:none;opacity:0;transform:translate(-3px,-3px);transition:left .7s var(--move),top .7s var(--move),opacity .25s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+  .ripple{position:absolute;z-index:39;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;transform:translate(-50%,-50%) scale(.3);opacity:0}
+  .ripple.go{animation:rip .55s var(--ease)}
+  @keyframes rip{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+
+  /* controls */
+  .controls{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line);background:#0a0f1a}
+  .controls .cbtn{font-size:13px;font-weight:600;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:#121a24;color:var(--ink);cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
+  .controls .cbtn.primary{background:var(--accent);border-color:var(--accent);color:#06121f}
+  .controls .cbtn:hover{border-color:var(--accent)}
+  .dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+  .dots i{width:26px;height:6px;border-radius:999px;background:#1e2a38;transition:background .3s var(--ease)}
+  .dots i.done{background:var(--accent2)}.dots i.cur{background:var(--accent)}
+  .stepinfo{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* sections */
   section{padding:56px 0;border-top:1px solid var(--line)}
   h2{font-size:28px;margin:0 0 10px;text-align:center}
   .sub{color:var(--muted);text-align:center;margin:0 auto 34px;max-width:56ch}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+  .card:hover{transform:translateY(-4px);border-color:rgba(62,166,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.35)}
   .card h3{margin:0 0 8px;font-size:17px;color:var(--accent)}.card p{margin:0;font-size:15px;color:var(--muted)}
-  .contact{text-align:center}.contact .card{max-width:560px;margin:0 auto}.contact a.mail{font-size:20px;font-weight:700}
+  .contact{text-align:center}.contact .card{max-width:560px;margin:0 auto}.contact .card:hover{transform:none}.contact a.mail{font-size:20px;font-weight:700}
   footer{padding:40px 0 64px;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
-  .hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}
-  @media(max-width:720px){h1{font-size:38px}.app{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--line)}.side .logo{width:100%}.stats{grid-template-columns:repeat(2,1fr)}}
+  .hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:14px}
+
+  @media(max-width:860px){.pbody{grid-template-columns:1fr}.tasklist{border-right:0;border-bottom:1px solid var(--line)}.dash{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
+  @media(max-width:720px){h1{font-size:36px}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.cursor{display:none}}
 </style>
 </head>
 <body>
@@ -85,134 +218,141 @@
   <nav><div class="brand">Echlon<span>Labs</span> · Shield</div><a class="cta" href="#contact">Contact us</a></nav>
 
   <header>
-    <span class="pill">Defensive security</span>
-    <h1>Turn scans into decisions.</h1>
-    <p class="lede">Shield is a defensive security workflow engine. It runs your assessments as repeatable workflows and turns raw tool output into prioritised, trackable findings.</p>
-    <div class="btns"><a class="btn primary" href="#contact">Get in touch</a><a class="btn ghost" href="#features">See features</a></div>
+    <span class="pill reveal">Defensive security · autonomous runs</span>
+    <h1 class="reveal">Turn scans into decisions.</h1>
+    <p class="lede reveal">Shield runs a full assessment as a repeatable workflow — reading each system, analysing raw tool output, charting the risk, and executing the next action, with a person in the loop when policy needs one.</p>
+    <div class="btns reveal"><a class="btn primary" href="#contact">Get in touch</a><a class="btn ghost" href="#features">See features</a></div>
 
-    <div class="shot">
-      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="addr">shield.echlonlabs.com</span></div>
-      <div class="app">
-        <aside class="side">
-          <div class="logo">Echlon<span>Labs</span></div>
-          <a class="on" data-view="dashboard"><span class="dot"></span>Dashboard</a>
-          <a data-view="targets"><span class="dot"></span>Targets</a>
-          <a data-view="workflows"><span class="dot"></span>Workflows</a>
-          <a data-view="findings"><span class="dot"></span>Findings</a>
-          <a data-view="reports"><span class="dot"></span>Reports</a>
-          <a data-view="settings"><span class="dot"></span>Settings</a>
-        </aside>
-        <div class="main">
-          <!-- Dashboard -->
-          <div class="view active" id="view-dashboard">
-            <div class="crumbs">Dashboard / Assessment overview</div>
-            <div class="stats">
-              <div class="stat"><div class="n">12</div><div class="l">Targets</div></div>
-              <div class="stat"><div class="n">37</div><div class="l">Open findings</div></div>
-              <div class="stat"><div class="n c">3</div><div class="l">Critical</div></div>
-              <div class="stat"><div class="n">19</div><div class="l">Workflows</div></div>
-            </div>
-            <div class="run">
-              <div class="t"><b>Network + Web Assessment</b><span class="badge">Running</span></div>
-              <div class="prog"><i></i></div>
-              <div class="steps"><span class="ok">Recon</span><span class="ok">Port scan</span><span class="ok">Service ID</span><span class="now">Web probes…</span><span>CVE match</span></div>
-            </div>
-            <table>
-              <tr><th>Severity</th><th>Finding</th><th>Target</th><th>Reference</th></tr>
-              <tr><td><span class="sev c">Critical</span></td><td>Outdated TLS, RCE in service banner</td><td>10.0.2.14</td><td class="cve">CVE-2026-1183</td></tr>
-              <tr><td><span class="sev h">High</span></td><td>Admin panel exposed to network</td><td>app-07</td><td class="cve">—</td></tr>
-              <tr><td><span class="sev h">High</span></td><td>SQL error leakage on /search</td><td>web-02</td><td class="cve">CVE-2025-9920</td></tr>
-              <tr><td><span class="sev m">Medium</span></td><td>Missing security headers</td><td>web-02</td><td class="cve">—</td></tr>
-            </table>
-          </div>
-          <!-- Targets -->
-          <div class="view" id="view-targets">
-            <div class="crumbs">Targets / 12 hosts in scope</div>
-            <p class="vtitle">Targets</p>
-            <table>
-              <tr><th>Host</th><th>Type</th><th>Last scan</th><th>Open</th></tr>
-              <tr><td>10.0.2.14</td><td>Linux server</td><td>2h ago</td><td><span class="sev c">4</span></td></tr>
-              <tr><td>app-07</td><td>Web app</td><td>2h ago</td><td><span class="sev h">6</span></td></tr>
-              <tr><td>web-02</td><td>Web app</td><td>2h ago</td><td><span class="sev h">9</span></td></tr>
-              <tr><td>db-01</td><td>Database</td><td>1d ago</td><td><span class="sev m">2</span></td></tr>
-              <tr><td>vpn-gw</td><td>Gateway</td><td>1d ago</td><td class="dim">0</td></tr>
-              <tr><td>k8s-node-3</td><td>Container host</td><td>3d ago</td><td><span class="sev m">3</span></td></tr>
-            </table>
-          </div>
-          <!-- Workflows -->
-          <div class="view" id="view-workflows">
-            <div class="crumbs">Workflows / 19 templates</div>
-            <p class="vtitle">Workflow library</p>
-            <table>
-              <tr><th>Workflow</th><th>Steps</th><th>Status</th></tr>
-              <tr><td>Network + Web Assessment</td><td>5</td><td><span class="chip run">Running</span></td></tr>
-              <tr><td>External Recon</td><td>4</td><td><span class="chip">Ready</span></td></tr>
-              <tr><td>API Security Audit</td><td>7</td><td><span class="chip">Ready</span></td></tr>
-              <tr><td>Cloud Infra Audit</td><td>6</td><td><span class="chip">Ready</span></td></tr>
-              <tr><td>Container Security</td><td>5</td><td><span class="chip">Ready</span></td></tr>
-              <tr><td>Dependency Review</td><td>3</td><td><span class="chip idle">Draft</span></td></tr>
-            </table>
-          </div>
-          <!-- Findings -->
-          <div class="view" id="view-findings">
-            <div class="crumbs">Findings / 37 open</div>
-            <p class="vtitle">All findings</p>
-            <table>
-              <tr><th>Severity</th><th>Finding</th><th>Target</th><th>Status</th></tr>
-              <tr><td><span class="sev c">Critical</span></td><td>RCE in service banner</td><td>10.0.2.14</td><td class="dim">Open</td></tr>
-              <tr><td><span class="sev c">Critical</span></td><td>Default admin credentials</td><td>db-01</td><td class="dim">Open</td></tr>
-              <tr><td><span class="sev c">Critical</span></td><td>Unauthenticated API write</td><td>app-07</td><td class="dim">Triage</td></tr>
-              <tr><td><span class="sev h">High</span></td><td>SQL error leakage on /search</td><td>web-02</td><td class="dim">Open</td></tr>
-              <tr><td><span class="sev h">High</span></td><td>Admin panel exposed</td><td>app-07</td><td class="dim">Open</td></tr>
-              <tr><td><span class="sev m">Medium</span></td><td>Missing security headers</td><td>web-02</td><td class="dim">Open</td></tr>
-            </table>
-          </div>
-          <!-- Reports -->
-          <div class="view" id="view-reports">
-            <div class="crumbs">Reports / generated</div>
-            <p class="vtitle">Reports</p>
-            <table>
-              <tr><th>Report</th><th>Scope</th><th>Date</th></tr>
-              <tr><td>Q4 External Assessment</td><td>12 hosts</td><td>Nov 15</td></tr>
-              <tr><td>Web App Review — web-02</td><td>1 app</td><td>Nov 14</td></tr>
-              <tr><td>Cloud Audit — prod</td><td>AWS</td><td>Nov 10</td></tr>
-              <tr><td>Monthly Exposure Summary</td><td>All targets</td><td>Nov 01</td></tr>
-            </table>
-          </div>
-          <!-- Settings -->
-          <div class="view" id="view-settings">
-            <div class="crumbs">Settings / preferences</div>
-            <p class="vtitle">Settings</p>
-            <table>
-              <tr><td>Auto-match CVEs on new findings</td><td style="text-align:right"><span class="toggle on"></span></td></tr>
-              <tr><td>Notify on Critical severity</td><td style="text-align:right"><span class="toggle on"></span></td></tr>
-              <tr><td>Keep raw tool output</td><td style="text-align:right"><span class="toggle"></span></td></tr>
-              <tr><td>Parallel workflow runs</td><td style="text-align:right"><span class="toggle on"></span></td></tr>
-            </table>
+    <!-- ============ PLAYER ============ -->
+    <div class="player reveal" id="player">
+      <div class="goal"><span class="tag">GOAL</span><span>Run the Network + Web Assessment across the estate, analyse the output, and deliver prioritised findings to the team.</span></div>
+
+      <div class="sysbar" id="sysbar"><span class="lbl">SYSTEMS</span></div>
+
+      <div class="pbody">
+        <div class="tasklist">
+          <div class="tlhead"><b>Assessment run</b><span class="exec">EXECUTING</span></div>
+          <ul class="tasks" id="tasks"></ul>
+          <div class="log" id="log"></div>
+          <div class="meta">
+            <span>Elapsed <b id="m-elapsed">0:00</b></span>
+            <span>Systems <b id="m-sys">1</b></span>
+            <span>Cost <b id="m-cost">$0.00</b></span>
           </div>
         </div>
+
+        <div class="stage" id="stage">
+          <div class="browser">
+            <div class="btabs">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="btab" id="btab">Shield</span>
+              <span class="btab new">New tab</span>
+              <span class="addr" id="addr">shield.echlonlabs.com</span>
+            </div>
+            <div class="pane-wrap">
+              <!-- Targets -->
+              <div class="pane" id="pane-targets">
+                <p class="ptitle">Targets</p><p class="psub">12 hosts in scope · 4 tagged production</p>
+                <table class="lt"><tbody id="tbody-targets"><tr><th>Host</th><th>Type</th><th>Tags</th><th>Last scan</th></tr></tbody></table>
+              </div>
+              <!-- Scanner -->
+              <div class="pane" id="pane-scanner">
+                <p class="ptitle">Scanner · live output</p><p class="psub" id="scan-sub">nmap · 10.0.2.0/24</p>
+                <div class="term" id="term"></div>
+              </div>
+              <!-- CVE Intel -->
+              <div class="pane" id="pane-cve">
+                <p class="ptitle">CVE intelligence</p><p class="psub">Service versions matched against known CVE data</p>
+                <div id="cve-gate"></div>
+                <table class="lt"><tbody id="tbody-cve"><tr><th>Severity</th><th>Reference</th><th>Service</th><th>Host</th></tr></tbody></table>
+              </div>
+              <!-- Findings -->
+              <div class="pane" id="pane-findings">
+                <p class="ptitle">Findings</p><p class="psub">Normalised, prioritised and trackable</p>
+                <div class="alert" id="alert"><span class="bang">!</span><span id="alert-tx"></span></div>
+                <div class="board">
+                  <div class="sevbars" id="sevbars">
+                    <div class="sevrow"><span>Critical</span><span class="track"><span class="fill c" data-k="c"></span></span><b data-n="c">0</b></div>
+                    <div class="sevrow"><span>High</span><span class="track"><span class="fill h" data-k="h"></span></span><b data-n="h">0</b></div>
+                    <div class="sevrow"><span>Medium</span><span class="track"><span class="fill m" data-k="m"></span></span><b data-n="m">0</b></div>
+                    <div class="sevrow"><span>Low</span><span class="track"><span class="fill l" data-k="l"></span></span><b data-n="l">0</b></div>
+                  </div>
+                  <div class="kpis">
+                    <div class="kpi"><div class="n c" id="kpi-crit">0</div><div class="l">Critical</div></div>
+                    <div class="kpi"><div class="n" id="kpi-open">0</div><div class="l">Open</div></div>
+                  </div>
+                </div>
+                <table class="lt" style="margin-top:16px"><tbody id="tbody-find"><tr><th>Severity</th><th>Finding</th><th>Host</th><th>Reference</th></tr></tbody></table>
+              </div>
+              <!-- Dashboard -->
+              <div class="pane" id="pane-dash">
+                <p class="ptitle">Dashboard</p><p class="psub">Risk at a glance across the current run</p>
+                <div class="dash">
+                  <div class="donut-wrap">
+                    <svg class="donut" width="160" height="160" viewBox="0 0 160 160">
+                      <circle class="tr" cx="80" cy="80" r="62"></circle>
+                      <circle id="arc-c" cx="80" cy="80" r="62" stroke="#ef4452" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+                      <circle id="arc-h" cx="80" cy="80" r="62" stroke="#f59231" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+                      <circle id="arc-m" cx="80" cy="80" r="62" stroke="#eab308" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+                    </svg>
+                    <div class="donut-center"><b id="donut-total">0</b>open findings</div>
+                  </div>
+                  <div class="trend">
+                    <div class="th"><span>Findings per run</span><b id="trend-lbl">last 8 runs</b></div>
+                    <svg class="spark" id="spark" width="100%" height="110" viewBox="0 0 320 110" preserveAspectRatio="none">
+                      <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ea6ff" stop-opacity=".28"/><stop offset="1" stop-color="#3ea6ff" stop-opacity="0"/></linearGradient></defs>
+                      <path class="area" id="spark-area" d=""></path>
+                      <path class="line" id="spark-line" d=""></path>
+                    </svg>
+                    <div class="leg"><span><i style="background:#ef4452"></i>Critical</span><span><i style="background:#f59231"></i>High</span><span><i style="background:#eab308"></i>Medium</span></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Report -->
+              <div class="pane" id="pane-report">
+                <p class="ptitle">Report</p><p class="psub">Generated from the run, ready to share</p>
+                <div class="doc"><h4>Q4 External Assessment</h4><div class="meta2">12 hosts · 37 findings · generated just now</div><div id="doc-secs"></div></div>
+              </div>
+              <!-- Chat -->
+              <div class="pane" id="pane-chat">
+                <p class="ptitle">#security</p><p class="psub">Team channel</p>
+                <div class="chat" id="chat"></div>
+              </div>
+            </div>
+          </div>
+          <svg class="cursor" id="cursor" viewBox="0 0 24 24" width="22" height="22"><path d="M4 2 L20 12 L13 13 L17 21 L14 22 L10 14 L4 18 Z" fill="#fff" stroke="#0b0f14" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          <span class="ripple" id="ripple"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="cbtn primary" id="btn-pause">Pause</button>
+        <button class="cbtn" id="btn-back">Back</button>
+        <button class="cbtn" id="btn-next">Next</button>
+        <div class="dots" id="dots"></div>
+        <div class="stepinfo" id="stepinfo">Step 1 of 13</div>
       </div>
     </div>
-    <p class="hint">↑ This preview is interactive — click the tabs on the left.</p>
+    <p class="hint">↑ A replay of one assessment run. Press Pause to look around, or step through with Back / Next.</p>
   </header>
 
   <section id="features">
-    <h2>Built for teams who test their own defences</h2>
-    <p class="sub">Make scanning a process you can repeat, review, and trust.</p>
+    <h2 class="reveal">Built for teams who test their own defences</h2>
+    <p class="sub reveal">Make scanning a process you can repeat, review, and trust.</p>
     <div class="grid">
-      <div class="card"><h3>Workflow engine</h3><p>Declarative, multi-step assessments — each step with clear inputs, outputs and success criteria.</p></div>
-      <div class="card"><h3>Ready-made library</h3><p>Templates for recon, network and web scanning, API and cloud audits, containers and dependencies.</p></div>
-      <div class="card"><h3>Unified findings</h3><p>Every tool's output normalised into one finding format, comparable and trackable across runs.</p></div>
-      <div class="card"><h3>CVE intelligence</h3><p>Service versions matched against known CVE data to surface likely exposures automatically.</p></div>
-      <div class="card"><h3>Live dashboard</h3><p>Target list, scan queue, results panel and real-time workflow visualisation.</p></div>
-      <div class="card"><h3>Self-hosted</h3><p>Runs on infrastructure you control. Your targets and findings stay with you.</p></div>
+      <div class="card reveal"><h3>Workflow engine</h3><p>Declarative, multi-step assessments — each step with clear inputs, outputs and success criteria.</p></div>
+      <div class="card reveal"><h3>Ready-made library</h3><p>Templates for recon, network and web scanning, API and cloud audits, containers and dependencies.</p></div>
+      <div class="card reveal"><h3>Unified findings</h3><p>Every tool's output normalised into one finding format, comparable and trackable across runs.</p></div>
+      <div class="card reveal"><h3>CVE intelligence</h3><p>Service versions matched against known CVE data to surface likely exposures automatically.</p></div>
+      <div class="card reveal"><h3>Live dashboard</h3><p>Target list, scan queue, results panel and real-time workflow visualisation.</p></div>
+      <div class="card reveal"><h3>Self-hosted</h3><p>Runs on infrastructure you control. Your targets and findings stay with you.</p></div>
     </div>
   </section>
 
   <section id="contact" class="contact">
-    <h2>Contact us</h2>
-    <p class="sub">Questions, a demo, or want to talk about your assessment process? Drop us a line.</p>
-    <div class="card"><p style="margin:0 0 10px;color:var(--muted)">We'd love to hear from you.</p><a class="mail" href="mailto:shield@echlonlabs.com">shield@echlonlabs.com</a></div>
+    <h2 class="reveal">Contact us</h2>
+    <p class="sub reveal">Questions, a demo, or want to talk about your assessment process? Drop us a line.</p>
+    <div class="card reveal"><p style="margin:0 0 10px;color:var(--muted)">We'd love to hear from you.</p><a class="mail" href="mailto:shield@echlonlabs.com">shield@echlonlabs.com</a></div>
   </section>
 
   <footer>
@@ -220,16 +360,271 @@
     <p>An <strong style="color:var(--ink)">EchlonLabs</strong> project · <a href="https://echlonlabs.com">echlonlabs.com</a></p>
   </footer>
 </div>
+
 <script>
-  document.querySelectorAll('.side a[data-view]').forEach(function(a){
-    a.addEventListener('click',function(){
-      document.querySelectorAll('.side a[data-view]').forEach(function(x){x.classList.remove('on')});
-      a.classList.add('on');
-      document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active')});
-      var t=document.getElementById('view-'+a.getAttribute('data-view'));
-      if(t)t.classList.add('active');
-    });
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- scroll reveal + hover (unchanged page chrome) ---------- */
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.add('in')},el.dataset.delay?+el.dataset.delay:0);io.unobserve(el);}});},{threshold:.12});
+    document.querySelectorAll('header .reveal').forEach(function(el,i){el.dataset.delay=i*80;io.observe(el)});
+    document.querySelectorAll('section').forEach(function(s){s.querySelectorAll('.reveal').forEach(function(el,i){el.dataset.delay=i*70;io.observe(el)})});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')}); }
+  setTimeout(function(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')})},1500);
+
+  /* ---------- data ---------- */
+  var SYS=[
+    {id:'targets',name:'Targets',addr:'shield.echlonlabs.com/targets',tab:'Targets'},
+    {id:'scanner',name:'Scanner',addr:'shield.echlonlabs.com/scan/live',tab:'Scanner'},
+    {id:'cve',name:'CVE Intel',addr:'shield.echlonlabs.com/cve',tab:'CVE intel'},
+    {id:'findings',name:'Findings',addr:'shield.echlonlabs.com/findings',tab:'Findings'},
+    {id:'dash',name:'Dashboard',addr:'shield.echlonlabs.com/dashboard',tab:'Dashboard'},
+    {id:'report',name:'Report',addr:'shield.echlonlabs.com/reports/q4',tab:'Report'},
+    {id:'chat',name:'Chat',addr:'chat.echlonlabs.com/security',tab:'#security'}
+  ];
+  var TARGETS=[
+    ['10.0.2.14','Linux server','prod','2h ago'],['app-07','Web app','prod','2h ago'],
+    ['web-02','Web app','prod','2h ago'],['db-01','Database','prod','1d ago'],
+    ['vpn-gw','Gateway','edge','1d ago'],['k8s-node-3','Container host','infra','3d ago']
+  ];
+
+  var TASKS=[
+    'Load targets in scope','Run the recon sweep','Port scan the hosts','Identify running services',
+    'Match versions to CVEs','Probe the web app','Raise the critical alert','Chart the severity breakdown',
+    'Confirm the exploit path','Write up the findings','Generate the report','Notify the team','Review what is left'
+  ];
+
+  // each beat: {sys, click?(selector inside pane), logs:[{k,t}], ...dynamic, cost, dur}
+  var B=[
+   {sys:'targets', logs:[{k:'PERCEIVE',t:'12 hosts in scope, 4 tagged production'},{k:'ACT',t:'Loaded target list for the run'}],
+     targets:TARGETS, cost:0.01},
+   {sys:'scanner', click:'#pane-scanner', logs:[{k:'PERCEIVE',t:'No recent recon cached for this estate'},{k:'ACT',t:'Started recon sweep on 12 hosts'}],
+     term:['<span class="cmd">$ shield recon --scope 10.0.2.0/24</span>','<span class="dim">resolving hosts... 12 up</span>','<span class="ok">✓</span> 10.0.2.14  <span class="dim">rdns: svc-14.internal</span>','<span class="ok">✓</span> app-07     <span class="dim">rdns: app07.prod</span>','<span class="ok">✓</span> web-02     <span class="dim">rdns: web02.prod</span>'], cost:0.02},
+   {sys:'scanner', logs:[{k:'ACT',t:'nmap -sS -p- across the subnet'},{k:'PERCEIVE',t:'47 open ports across 12 hosts'}],
+     scansub:'nmap -sS -p- · 10.0.2.0/24', term:['<span class="cmd">$ nmap -sS -p- 10.0.2.0/24</span>','10.0.2.14  <span class="ok">22/tcp open</span>  <span class="ok">443/tcp open</span>  <span class="warn">3306/tcp open</span>','web-02     <span class="ok">80/tcp open</span>   <span class="ok">443/tcp open</span>','app-07     <span class="ok">443/tcp open</span>  <span class="warn">8080/tcp open</span>','<span class="dim">47 open ports, scan done in 38s</span>'], cost:0.03},
+   {sys:'scanner', logs:[{k:'ACT',t:'Service & version detection'},{k:'PERCEIVE',t:'nginx 1.18.0, OpenSSH 8.2, MySQL 5.7.33'}],
+     scansub:'nmap -sV · service detection', term:['<span class="cmd">$ nmap -sV 10.0.2.14 web-02 app-07</span>','10.0.2.14:22   <span class="ok">OpenSSH 8.2p1</span>','10.0.2.14:3306 <span class="warn">MySQL 5.7.33</span>','web-02:443     <span class="ok">nginx 1.18.0</span>','app-07:8080    <span class="warn">Jetty 9.4.31</span>'], cost:0.02},
+   {sys:'cve', click:'#pane-cve', logs:[{k:'ACT',t:'Matched versions against the CVE feed'},{k:'PERCEIVE',t:'6 likely CVEs — 1 critical, 2 high'}],
+     cve:[['c','CVE-2026-1183','service banner','10.0.2.14'],['h','CVE-2025-9920','nginx 1.18.0','web-02'],['h','CVE-2025-4410','Jetty 9.4.31','app-07'],['m','CVE-2025-2201','MySQL 5.7.33','db-01']], cost:0.04},
+   {sys:'scanner', logs:[{k:'ACT',t:'Authenticated web probes on web-02'},{k:'PERCEIVE',t:'SQL error leakage on /search'}],
+     scansub:'web probes · web-02', term:['<span class="cmd">$ shield web-probe https://web-02/</span>','GET /search?q=1\' <span class="crit">500 — SQL syntax error leaked</span>','GET /admin      <span class="warn">200 — panel reachable</span>','<span class="dim">headers: missing CSP, HSTS</span>'], cost:0.03},
+   {sys:'findings', click:'#pane-findings', logs:[{k:'PERCEIVE',t:'CVSS 9.8, public exploit available'},{k:'ACT',t:'Raised critical, paged on-call'}],
+     alert:'<b>Critical:</b> RCE in service banner on 10.0.2.14 — CVE-2026-1183 (CVSS 9.8)',
+     sev:{c:3,h:8,m:14,l:12}, kpi:{crit:3,open:37},
+     findrows:[['c','RCE in service banner','10.0.2.14','CVE-2026-1183']], cost:0.03},
+   {sys:'findings', logs:[{k:'ACT',t:'Aggregated raw output into 37 findings'},{k:'PERCEIVE',t:'3 critical, 8 high, 14 medium'}],
+     sev:{c:3,h:8,m:14,l:12}, kpi:{crit:3,open:37},
+     findrows:[['h','SQL error leakage on /search','web-02','CVE-2025-9920'],['h','Admin panel exposed','app-07','—'],['m','Missing security headers','web-02','—']], cost:0.02},
+   {sys:'cve', click:'#gate-yes', logs:[{k:'ASK',t:'Policy: confirm exploitation on prod? — approved'},{k:'ACT',t:'Validated a non-destructive proof of concept'}],
+     gate:true, cost:0.03},
+   {sys:'findings', logs:[{k:'ACT',t:'Normalised every tool’s output into findings'},{k:'PERCEIVE',t:'All 37 findings have an owner and status'}],
+     sev:{c:3,h:8,m:14,l:12}, kpi:{crit:3,open:37},
+     findrows:[['c','Default admin credentials','db-01','—'],['c','Unauthenticated API write','app-07','—']], cost:0.02},
+   {sys:'report', click:'#pane-report', logs:[{k:'ACT',t:'Generated Q4 External Assessment'},{k:'PERCEIVE',t:'4 criticals surfaced in the summary'}],
+     report:['Executive summary|3 critical and 8 high findings across 12 hosts. Immediate action required on 10.0.2.14.','Scope|12 hosts, 4 production. External and authenticated web testing.','Top risks|RCE on service banner (CVE-2026-1183), SQL error leakage on web-02, default DB credentials.'], cost:0.05},
+   {sys:'chat', click:'#pane-chat', logs:[{k:'ACT',t:'Posted the run summary to #security'},{k:'PERCEIVE',t:'Two acknowledgements from on-call'}],
+     chat:[{c:'bot',w:'Shield',t:'Assessment run complete: <b>3 critical</b>, 8 high. Report attached.'},{c:'a',w:'Dana (on-call)',t:'Got it — taking 10.0.2.14 offline now.'},{c:'b',w:'Ron',t:'I’ll rotate the db-01 credentials. ✓'}], cost:0.02},
+   {sys:'dash', click:'#pane-dash', logs:[{k:'PERCEIVE',t:'34 open, 3 criticals remain'},{k:'ACT',t:'Opened follow-ups for the 3 criticals'}],
+     donut:{c:3,h:8,m:14,total:37}, trend:[31,28,35,30,33,29,34,37], cost:0.02}
+  ];
+  var TOTAL=B.length;
+
+  /* ---------- build static UI ---------- */
+  var sysbar=document.getElementById('sysbar');
+  SYS.forEach(function(s){var el=document.createElement('span');el.className='systab';el.id='sys-'+s.id;el.textContent=s.name;el.dataset.id=s.id;sysbar.appendChild(el);});
+  var tasksEl=document.getElementById('tasks');
+  TASKS.forEach(function(t){var li=document.createElement('li');li.innerHTML='<span class="mk"></span><span>'+t+'</span>';tasksEl.appendChild(li);});
+  var dotsEl=document.getElementById('dots');
+  for(var i=0;i<TOTAL;i++){dotsEl.appendChild(document.createElement('i'));}
+
+  var cursor=document.getElementById('cursor'), ripple=document.getElementById('ripple'), stage=document.getElementById('stage');
+  var el={addr:document.getElementById('addr'),btab:document.getElementById('btab'),log:document.getElementById('log'),
+    mel:document.getElementById('m-elapsed'),msys:document.getElementById('m-sys'),mcost:document.getElementById('m-cost'),
+    step:document.getElementById('stepinfo'),term:document.getElementById('term'),alert:document.getElementById('alert'),
+    alerttx:document.getElementById('alert-tx'),chat:document.getElementById('chat'),docsecs:document.getElementById('doc-secs'),
+    cveGate:document.getElementById('cve-gate')};
+
+  /* ---------- helpers ---------- */
+  function pad(n){return n<10?'0'+n:''+n;}
+  function clock(sec){var m=Math.floor(sec/60);return m+':'+pad(sec%60);}
+  var startTs='14:01:';var tsBase=10;
+  function nextTs(){var t=startTs+pad(tsBase);tsBase+=2+Math.floor(Math.random()*4);if(tsBase>59)tsBase=tsBase-50;return t;}
+
+  function showPane(id){document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});var p=document.getElementById('pane-'+id);if(p)p.classList.add('on');}
+  function setSysTab(id){SYS.forEach(function(s){var e=document.getElementById('sys-'+s.id);e.classList.toggle('on',s.id===id);});}
+
+  function moveCursorTo(sel){
+    if(reduce) return;
+    var target=document.querySelector(sel); if(!target) return;
+    var sr=stage.getBoundingClientRect(), tr=target.getBoundingClientRect();
+    var x=tr.left-sr.left+tr.width/2, y=tr.top-sr.top+tr.height/2;
+    cursor.style.opacity='1'; cursor.style.left=x+'px'; cursor.style.top=y+'px';
+  }
+  function clickFx(sel){
+    if(reduce) return;
+    var target=document.querySelector(sel); if(!target) return;
+    var sr=stage.getBoundingClientRect(), tr=target.getBoundingClientRect();
+    var x=tr.left-sr.left+tr.width/2, y=tr.top-sr.top+tr.height/2;
+    ripple.style.left=x+'px'; ripple.style.top=y+'px';
+    ripple.classList.remove('go'); void ripple.offsetWidth; ripple.classList.add('go');
+  }
+
+  /* dynamic renderers (append = animate only when live) */
+  function renderTargets(rows,live){var tb=document.getElementById('tbody-targets');
+    rows.forEach(function(r,i){var tr=document.createElement('tr');if(live)tr.className='appear';tr.style.animationDelay=(i*70)+'ms';
+      tr.innerHTML='<td class="mono">'+r[0]+'</td><td>'+r[1]+'</td><td><span class="pill2 l">'+r[2]+'</span></td><td>'+r[3]+'</td>';tb.appendChild(tr);});}
+  function renderCve(rows,live){var tb=document.getElementById('tbody-cve');var nm={c:'Critical',h:'High',m:'Medium',l:'Low'};
+    rows.forEach(function(r,i){var tr=document.createElement('tr');if(live)tr.className='appear';tr.style.animationDelay=(i*80)+'ms';
+      tr.innerHTML='<td><span class="pill2 '+r[0]+'">'+nm[r[0]]+'</span></td><td class="mono">'+r[1]+'</td><td>'+r[2]+'</td><td class="mono">'+r[3]+'</td>';tb.appendChild(tr);});}
+  function renderFind(rows,live){var tb=document.getElementById('tbody-find');var nm={c:'Critical',h:'High',m:'Medium',l:'Low'};
+    rows.forEach(function(r,i){var tr=document.createElement('tr');if(live)tr.className='appear';tr.style.animationDelay=(i*80)+'ms';
+      tr.innerHTML='<td><span class="pill2 '+r[0]+'">'+nm[r[0]]+'</span></td><td>'+r[1]+'</td><td class="mono">'+r[2]+'</td><td class="mono">'+r[3]+'</td>';tb.appendChild(tr);});}
+  function renderTerm(lines,live){var t=el.term;lines.forEach(function(l,i){var d=document.createElement('div');if(live)d.className='ln';d.style.animationDelay=(i*120)+'ms';d.innerHTML=l;t.appendChild(d);});
+    if(live){var c=document.createElement('span');c.className='caret';t.appendChild(c);} t.scrollTop=t.scrollHeight;}
+  function setSev(s){['c','h','m','l'].forEach(function(k){var max=20;var f=document.querySelector('.fill.'+k);var b=document.querySelector('b[data-n="'+k+'"]');
+    f.style.width=Math.min(100,(s[k]/max)*100)+'%';b.textContent=s[k];});}
+  function setKpi(k){document.getElementById('kpi-crit').textContent=k.crit;document.getElementById('kpi-open').textContent=k.open;}
+  function showAlert(txt){el.alert.classList.add('show');el.alerttx.innerHTML=txt;}
+  function renderReport(secs,live){secs.forEach(function(s,i){var parts=s.split('|');var d=document.createElement('div');d.className='sec';d.style.animationDelay=(i*200)+'ms';
+    d.innerHTML='<h5>'+parts[0]+'</h5><p>'+parts[1]+'</p>';el.docsecs.appendChild(d);});}
+  function renderChat(msgs,live){msgs.forEach(function(m,i){var d=document.createElement('div');d.className='msg '+m.c;d.style.animationDelay=(i*260)+'ms';
+    var initials=m.w.replace('#','').slice(0,2).toUpperCase();
+    d.innerHTML='<div class="av">'+initials+'</div><div><div class="who">'+m.w+'</div><div class="bub">'+m.t+'</div></div>';el.chat.appendChild(d);});}
+  function renderGate(live){el.cveGate.innerHTML='<div class="gate"><div class="gh"><span class="q">?</span>Policy gate — human approval</div><p>Confirm a non-destructive proof of concept against <b>10.0.2.14</b> (production)? Exploitation is paused until approved.</p><div class="acts"><button class="gb">Hold</button><button class="gb yes" id="gate-yes">Approve PoC</button></div></div>';}
+  function setDonut(d){var C=389.6;var tot=d.total;var segs=[['arc-c',d.c],['arc-h',d.h],['arc-m',d.m]];var acc=0;
+    segs.forEach(function(s){var frac=s[1]/tot;var len=C*frac;var arc=document.getElementById(s[0]);
+      arc.style.strokeDashoffset=(C-len)+'';arc.style.transform='rotate('+(acc*360)+'deg)';arc.style.transformOrigin='80px 80px';acc+=frac;});
+    document.getElementById('donut-total').textContent=tot;}
+  function setTrend(vals){var w=320,h=110,max=Math.max.apply(null,vals)*1.15,min=Math.min.apply(null,vals)*.85;
+    var pts=vals.map(function(v,i){var x=(i/(vals.length-1))*w;var y=h-((v-min)/(max-min))*(h-16)-8;return [x,y];});
+    var line='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L ');
+    var area=line+' L '+w+' '+h+' L 0 '+h+' Z';
+    document.getElementById('spark-line').setAttribute('d',line);
+    document.getElementById('spark-area').setAttribute('d',area);
+    var sp=document.getElementById('spark');void sp.getBBox();sp.classList.add('go');}
+
+  /* reset all dynamic state for a clean replay */
+  function resetAll(){
+    document.getElementById('tbody-targets').querySelectorAll('tr:not(:first-child)').forEach(function(r){r.remove()});
+    document.getElementById('tbody-cve').querySelectorAll('tr:not(:first-child)').forEach(function(r){r.remove()});
+    document.getElementById('tbody-find').querySelectorAll('tr:not(:first-child)').forEach(function(r){r.remove()});
+    el.term.innerHTML=''; el.chat.innerHTML=''; el.docsecs.innerHTML=''; el.cveGate.innerHTML='';
+    el.alert.classList.remove('show'); el.log.innerHTML='';
+    setSev({c:0,h:0,m:0,l:0}); setKpi({crit:0,open:0});
+    document.getElementById('spark').classList.remove('go');
+    ['arc-c','arc-h','arc-m'].forEach(function(id){document.getElementById(id).style.strokeDashoffset='389.6'});
+    document.getElementById('donut-total').textContent='0';
+    document.getElementById('scan-sub').textContent='nmap · 10.0.2.0/24';
+    tsBase=10;
+  }
+
+  function applyDynamic(b,live){
+    if(b.targets) renderTargets(b.targets,live);
+    if(b.scansub) document.getElementById('scan-sub').textContent=b.scansub;
+    if(b.term) renderTerm(b.term,live);
+    if(b.cve) renderCve(b.cve,live);
+    if(b.gate) renderGate(live);
+    if(b.alert) showAlert(b.alert);
+    if(b.sev) setSev(b.sev);
+    if(b.kpi) setKpi(b.kpi);
+    if(b.findrows) renderFind(b.findrows,live);
+    if(b.report) renderReport(b.report,live);
+    if(b.chat) renderChat(b.chat,live);
+    if(b.donut) setDonut(b.donut);
+    if(b.trend) setTrend(b.trend);
+  }
+
+  function appendLogs(logs,live){
+    logs.forEach(function(l,i){var ts=nextTs();var d=document.createElement('div');d.className='logline';d.style.animationDelay=(i*220)+'ms';
+      d.innerHTML='<span class="ts">'+ts+'</span><span class="k '+l.k+'">'+l.k+'</span><span class="tx">'+l.t+'</span>';el.log.appendChild(d);});
+    while(el.log.children.length>6){el.log.removeChild(el.log.firstChild);}
+  }
+
+  function setTasks(i){var lis=tasksEl.children;for(var k=0;k<lis.length;k++){lis[k].classList.remove('done','now');
+    if(k<i)lis[k].classList.add('done');else if(k===i)lis[k].classList.add('now');}}
+  function setDots(i){var d=dotsEl.children;for(var k=0;k<d.length;k++){d[k].classList.remove('done','cur');if(k<i)d[k].classList.add('done');else if(k===i)d[k].classList.add('cur');}}
+
+  function cumCost(i){var c=0;for(var k=0;k<=i;k++)c+=B[k].cost;return c;}
+  function cumSys(i){var seen={};for(var k=0;k<=i;k++)seen[B[k].sys]=1;return Object.keys(seen).length;}
+
+  /* ---------- player engine ---------- */
+  var idx=0, playing=true, timer=null, elapsed=0, clockIv=null, beatTimers=[], rafId=null;
+  function bt(fn,ms){var t=setTimeout(fn,ms);beatTimers.push(t);return t;}
+  function clearBeatTimers(){beatTimers.forEach(clearTimeout);beatTimers=[];if(rafId){cancelAnimationFrame(rafId);rafId=null;}}
+
+  var CURSOR_MS=700; // keep in sync with .cursor transition duration
+  function switchTo(b,s,i){
+    setSysTab(b.sys);
+    document.getElementById('sys-'+b.sys).classList.add('touched');
+    el.addr.textContent=s.addr; el.btab.textContent='Shield · '+s.tab;
+    showPane(b.sys);
+    el.msys.textContent=cumSys(i); el.mcost.textContent='$'+cumCost(i).toFixed(2);
+  }
+  function applyBeat(i,live){
+    var b=B[i]; var s=SYS.filter(function(x){return x.id===b.sys})[0];
+    setTasks(i); setDots(i);
+    el.step.textContent='Step '+(i+1)+' of '+TOTAL;
+
+    if(live){
+      // 1. cursor glides to the target tab; 2. on arrival it "clicks" and the tab switches
+      moveCursorTo('#sys-'+b.sys);
+      bt(function(){ clickFx('#sys-'+b.sys); switchTo(b,s,i); }, CURSOR_MS);
+      bt(function(){ applyDynamic(b,true); appendLogs(b.logs,true); }, CURSOR_MS+140);
+      // 3. for an in-pane action, the cursor moves onto the control, then clicks it
+      if(b.click){ bt(function(){ moveCursorTo(b.click); }, CURSOR_MS+440);
+        bt(function(){ clickFx(b.click); var g=document.querySelector('#gate-yes'); if(g&&b.gate)g.classList.add('picked'); }, CURSOR_MS+440+CURSOR_MS); }
+    } else {
+      switchTo(b,s,i);
+      applyDynamic(b,false); appendLogs(b.logs,false);
+    }
+  }
+
+  function goto(i,live){
+    idx=(i+TOTAL)%TOTAL;
+    clearBeatTimers();
+    stage.classList.add('notrans'); if(!document.getElementById('notrans-style')){var st=document.createElement('style');st.id='notrans-style';st.textContent='.notrans *{transition:none!important;animation:none!important}';document.head.appendChild(st);}
+    resetAll();
+    for(var k=0;k<idx;k++){applyBeat(k,false);}
+    // restore clean log then show last couple
+    el.log.innerHTML=''; for(var k2=Math.max(0,idx-2);k2<idx;k2++){appendLogs(B[k2].logs,false);}
+    rafId=requestAnimationFrame(function(){ rafId=null; stage.classList.remove('notrans'); applyBeat(idx,true); });
+    schedule();
+  }
+
+  function schedule(){ clearTimeout(timer); if(!playing)return;
+    var dur=2600; timer=setTimeout(function(){ advance(); }, dur); }
+  function advance(){ var n=idx+1; if(n>=TOTAL){ goto(0,true); } else { goto(n,true); } }
+
+  function tickClock(){ if(playing){ elapsed++; el.mel.textContent=clock(elapsed); } }
+
+  /* controls */
+  document.getElementById('btn-pause').addEventListener('click',function(){
+    playing=!playing; this.textContent=playing?'Pause':'Resume';
+    document.querySelector('.exec').style.opacity=playing?'1':'.5';
+    if(playing){schedule();} else {clearTimeout(timer);}
   });
+  document.getElementById('btn-next').addEventListener('click',function(){ clearTimeout(timer); advance(); });
+  document.getElementById('btn-back').addEventListener('click',function(){ clearTimeout(timer); goto(idx-1,true); });
+
+  /* reduced motion: show final run state, no loop */
+  if(reduce){
+    playing=false;
+    resetAll();
+    for(var k=0;k<TOTAL;k++) applyBeat(k,false);
+    applyBeat(TOTAL-1,false);
+    el.mel.textContent='0:34'; cursor.style.display='none';
+  } else {
+    clockIv=setInterval(tickClock,1000);
+    // start once the player scrolls into view (or shortly after load)
+    var started=false;
+    function begin(){ if(started)return; started=true; goto(0,true); }
+    if('IntersectionObserver' in window){
+      var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){begin();pio.disconnect();}});},{threshold:.25});
+      pio.observe(document.getElementById('player'));
+    }
+    setTimeout(begin, 1200);
+  }
+})();
 </script>
-</body>
-</html>
+</body></html>
