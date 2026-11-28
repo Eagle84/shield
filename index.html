@@ -181,7 +181,7 @@
   .gate .gb.yes.picked{transform:scale(1.05);box-shadow:0 6px 18px rgba(22,163,74,.35)}
 
   /* cursor + ripple */
-  .cursor{position:absolute;z-index:40;left:50%;top:50%;width:22px;height:22px;pointer-events:none;opacity:0;transform:translate(-3px,-3px);transition:left .7s var(--move),top .7s var(--move),opacity .25s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+  .cursor{position:absolute;z-index:40;left:50%;top:50%;width:22px;height:22px;pointer-events:none;opacity:0;transform:translate(-3px,-3px);transition:left 1.05s var(--move),top 1.05s var(--move),opacity .25s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
   .ripple{position:absolute;z-index:39;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);pointer-events:none;transform:translate(-50%,-50%) scale(.3);opacity:0}
   .ripple.go{animation:rip .55s var(--ease)}
   @keyframes rip{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
@@ -554,7 +554,7 @@
   function bt(fn,ms){var t=setTimeout(fn,ms);beatTimers.push(t);return t;}
   function clearBeatTimers(){beatTimers.forEach(clearTimeout);beatTimers=[];if(rafId){cancelAnimationFrame(rafId);rafId=null;}}
 
-  var CURSOR_MS=700; // keep in sync with .cursor transition duration
+  var CURSOR_MS=1050; // keep in sync with .cursor transition duration
   function switchTo(b,s,i){
     setSysTab(b.sys);
     document.getElementById('sys-'+b.sys).classList.add('touched');
@@ -596,7 +596,7 @@
   }
 
   function schedule(){ clearTimeout(timer); if(!playing)return;
-    var dur=2600; timer=setTimeout(function(){ advance(); }, dur); }
+    var dur=3200; timer=setTimeout(function(){ advance(); }, dur); }
   // forward: apply the next beat incrementally (no teardown) so the screen does not flash each step
   function forward(){ clearBeatTimers(); idx++; applyBeat(idx,true); schedule(); }
   function advance(){ if(idx+1>=TOTAL){ goto(0,true); } else { forward(); } }
