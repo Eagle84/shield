@@ -311,7 +311,7 @@
               <!-- Report -->
               <div class="pane" id="pane-report">
                 <p class="ptitle">Report</p><p class="psub">Generated from the run, ready to share</p>
-                <div class="doc"><h4>Q4 External Assessment</h4><div class="meta2">12 hosts · 37 findings · generated just now</div><div id="doc-secs"></div></div>
+                <div class="doc"><h4>Latest Assessment</h4><div class="meta2">12 hosts · 37 findings · generated just now</div><div id="doc-secs"></div></div>
               </div>
               <!-- Chat -->
               <div class="pane" id="pane-chat">
@@ -380,7 +380,7 @@
     {id:'cve',name:'CVE Intel',addr:'shield.echlonlabs.com/cve',tab:'CVE intel'},
     {id:'findings',name:'Findings',addr:'shield.echlonlabs.com/findings',tab:'Findings'},
     {id:'dash',name:'Dashboard',addr:'shield.echlonlabs.com/dashboard',tab:'Dashboard'},
-    {id:'report',name:'Report',addr:'shield.echlonlabs.com/reports/q4',tab:'Report'},
+    {id:'report',name:'Report',addr:'shield.echlonlabs.com/reports/latest',tab:'Report'},
     {id:'chat',name:'Chat',addr:'chat.echlonlabs.com/security',tab:'#security'}
   ];
   var TARGETS=[
@@ -421,7 +421,7 @@
    {sys:'findings', logs:[{k:'ACT',t:'Normalised every tool’s output into findings'},{k:'PERCEIVE',t:'All 37 findings have an owner and status'}],
      sev:{c:3,h:8,m:14,l:12}, kpi:{crit:3,open:37},
      findrows:[['c','Default admin credentials','db-01','—'],['c','Unauthenticated API write','app-07','—']], cost:0.02},
-   {sys:'report', click:'#pane-report', logs:[{k:'ACT',t:'Generated Q4 External Assessment'},{k:'PERCEIVE',t:'4 criticals surfaced in the summary'}],
+   {sys:'report', click:'#pane-report', logs:[{k:'ACT',t:'Generated the Latest Assessment report'},{k:'PERCEIVE',t:'4 criticals surfaced in the summary'}],
      report:['Executive summary|3 critical and 8 high findings across 12 hosts. Immediate action required on 10.0.2.14.','Scope|12 hosts, 4 production. External and authenticated web testing.','Top risks|RCE on service banner (CVE-2026-1183), SQL error leakage on web-02, default DB credentials.'], cost:0.05},
    {sys:'chat', click:'#pane-chat', logs:[{k:'ACT',t:'Posted the run summary to #security'},{k:'PERCEIVE',t:'Two acknowledgements from on-call'}],
      chat:[{c:'bot',w:'Shield',t:'Assessment run complete: <b>3 critical</b>, 8 high. Report attached.'},{c:'a',w:'Dana (on-call)',t:'Got it — taking 10.0.2.14 offline now.'},{c:'b',w:'Ron',t:'I’ll rotate the db-01 credentials. ✓'}], cost:0.02},
