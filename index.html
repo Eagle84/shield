@@ -104,7 +104,7 @@
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
   /* terminal */
-  .term{background:#0b1220;border:1px solid #1b2740;border-radius:9px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#aecbe8;min-height:300px;line-height:1.7;white-space:pre-wrap}
+  .term{background:#0b1220;border:1px solid #1b2740;border-radius:9px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#aecbe8;min-height:300px;max-height:340px;overflow-y:auto;line-height:1.7;white-space:pre-wrap}
   .term .cmd{color:#7fd8c0}.term .dim{color:#5f7488}.term .ok{color:#49d0b0}.term .warn{color:#ffb454}.term .crit{color:#ff6b7a}
   .term .ln{animation:drop .25s var(--ease)}
   .caret{display:inline-block;width:8px;height:14px;background:#7fd8c0;vertical-align:-2px;animation:blink 1s steps(1) infinite}
@@ -480,8 +480,9 @@
   function renderFind(rows,live){var tb=document.getElementById('tbody-find');var nm={c:'Critical',h:'High',m:'Medium',l:'Low'};
     rows.forEach(function(r,i){var tr=document.createElement('tr');if(live)tr.className='appear';tr.style.animationDelay=(i*80)+'ms';
       tr.innerHTML='<td><span class="pill2 '+r[0]+'">'+nm[r[0]]+'</span></td><td>'+r[1]+'</td><td class="mono">'+r[2]+'</td><td class="mono">'+r[3]+'</td>';tb.appendChild(tr);});}
-  function renderTerm(lines,live){var t=el.term;lines.forEach(function(l,i){var d=document.createElement('div');if(live)d.className='ln';d.style.animationDelay=(i*120)+'ms';d.innerHTML=l;t.appendChild(d);});
-    if(live){var c=document.createElement('span');c.className='caret';t.appendChild(c);} t.scrollTop=t.scrollHeight;}
+  function renderTerm(lines,live){var t=el.term;var old=t.querySelector('.caret');if(old)old.remove();
+    lines.forEach(function(l,i){var d=document.createElement('div');if(live)d.className='ln';d.style.animationDelay=(i*120)+'ms';d.innerHTML=l;t.appendChild(d);});
+    var c=document.createElement('span');c.className='caret';t.appendChild(c); t.scrollTop=t.scrollHeight;}
   function setSev(s){['c','h','m','l'].forEach(function(k){var max=20;var f=document.querySelector('.fill.'+k);var b=document.querySelector('b[data-n="'+k+'"]');
     f.style.width=Math.min(100,(s[k]/max)*100)+'%';b.textContent=s[k];});}
   function setKpi(k){document.getElementById('kpi-crit').textContent=k.crit;document.getElementById('kpi-open').textContent=k.open;}
@@ -588,13 +589,17 @@
     for(var k=0;k<idx;k++){applyBeat(k,false);}
     // restore clean log then show last couple
     el.log.innerHTML=''; for(var k2=Math.max(0,idx-2);k2<idx;k2++){appendLogs(B[k2].logs,false);}
-    rafId=requestAnimationFrame(function(){ rafId=null; stage.classList.remove('notrans'); applyBeat(idx,true); });
+    void stage.offsetWidth; // flush so the instant replay commits with transitions off
+    stage.classList.remove('notrans');
+    applyBeat(idx,true);
     schedule();
   }
 
   function schedule(){ clearTimeout(timer); if(!playing)return;
     var dur=2600; timer=setTimeout(function(){ advance(); }, dur); }
-  function advance(){ var n=idx+1; if(n>=TOTAL){ goto(0,true); } else { goto(n,true); } }
+  // forward: apply the next beat incrementally (no teardown) so the screen does not flash each step
+  function forward(){ clearBeatTimers(); idx++; applyBeat(idx,true); schedule(); }
+  function advance(){ if(idx+1>=TOTAL){ goto(0,true); } else { forward(); } }
 
   function tickClock(){ if(playing){ elapsed++; el.mel.textContent=clock(elapsed); } }
 
